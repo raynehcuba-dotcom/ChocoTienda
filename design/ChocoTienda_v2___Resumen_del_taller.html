@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChocoTienda v2 — Resumen del taller</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="422d1fbeef0ee45a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1C1512',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#211A17',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#9B450E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#712D00',
+        'accent-bright': '#FF9156',
+        'on-accent-bright': '#1C1512',
+        'tertiary': '#181C1D',
+        'on-tertiary': '#FFFFFF',
+        'success': '#1E6B47',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EC',
+        'on-success-container': '#165035',
+        'warning': '#854D0E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#713F12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FCFCFC',
+        'on-background': '#1A1C1C',
+        'surface': '#FCFCFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F3F4',
+        'surface-container': '#EEEEEE',
+        'surface-container-high': '#E8E8E8',
+        'surface-container-highest': '#E2E2E2',
+        'on-surface': '#1A1C1C',
+        'surface-variant': '#EEE0DA',
+        'on-surface-variant': '#4E4541',
+        'outline': '#767777',
+        'outline-variant': '#D1C4BF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '30px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Architectural Left Rail -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant px-gutter-md py-gutter-xl justify-between">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="#resumen" class="flex items-center gap-gutter-md px-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWv_dMVET5X5PShB8EBtui-N74kMJavifceQlWW1SF75sX3CB190low8NaWorPFmS4S9q4z2MDCN1XysF_Bd6n57Ku96G93jY2ADh9hkk-12CRIbU-xP2XtgZ6sebsd-d08iUDjHAl_ZF0J4_fsVQZbojpl11cOrAYYmCtDChHSvx_TYD4C3MVPaIbYVP5eVqaWc-uC5ZpF1wtfCG60m2aYAu3LhHa8gFasAbN024iJiwiwtxyj3BOCn9f" alt="Logo ChocoTienda" class="w-10 h-10 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="94e9310aeb9e95c4===../../images/chocotienda-logo.jpg">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md uppercase text-primary" data-design-text-token="headline-md">ChocoTienda</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Obrador y tienda</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="px-gutter-sm font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">General</p>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg text-left">
+              <span class="material-symbols-outlined text-title-md text-accent-bright" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Resumen</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="px-gutter-sm font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Inventario y abasto</p>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="body-sm">Materias primas</span>
+            </button>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="body-sm">Proveedores y compras</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="px-gutter-sm font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Obrador</p>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="body-sm">Recetas y costos</span>
+            </button>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">factory</span>
+              <span data-design-text-token="body-sm">Producción por lotes</span>
+            </button>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">inventory</span>
+              <span data-design-text-token="body-sm">Productos terminados</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="px-gutter-sm font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Comercial y caja</p>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">assignment</span>
+              <span data-design-text-token="body-sm">Consumos y gastos</span>
+            </button>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="body-sm">Ventas y caja</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="px-gutter-sm font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Sistema</p>
+            <button type="button" class="flex items-center gap-gutter-md w-full px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-body text-body-sm text-left transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">settings</span>
+              <span data-design-text-token="body-sm">Datos y auditoría</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-success-container">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Aplicación local activa" class="inline-block w-2 h-2 rounded-full bg-success shrink-0"></span>
+          <div class="flex flex-col">
+            <strong class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Aplicación local</strong>
+            <small class="font-body text-body-sm text-on-success-container" data-design-text-token="body-sm">Respaldo en equipo</small>
+          </div>
+        </div>
+        <div class="px-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MONEDA: CUP</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant px-gutter-xl py-gutter-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir navegación" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+            </button>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Chocolatería · Gestión diaria</span>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md uppercase text-primary">Resumen del taller</h1>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline" data-design-text-token="mono-sm">26 DIC 2026</span>
+            <label for="dashboard-period" class="sr-only">Período del resumen</label>
+            <select id="dashboard-period" aria-label="Período del resumen" class="h-10 px-gutter-md rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md focus:border-primary focus:ring-primary">
+              <option value="today" selected>Hoy</option>
+              <option value="week">Últimos 7 días</option>
+              <option value="month">Este mes</option>
+            </select>
+            <div class="flex items-center gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-10 px-gutter-lg py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Producción</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-10 px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Ventas y caja</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-xl py-gutter-xl">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- High-Contrast Dark Espresso Feature Panel -->
+          <section aria-label="Acciones rápidas" class="rounded-lg bg-primary-container text-on-primary-container p-gutter-xl border border-primary flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <span class="font-label text-label-sm uppercase text-accent-bright" data-design-text-token="label-sm">De la materia prima al bombón</span>
+              <h2 class="font-headline text-headline-lg uppercase text-on-primary-container" data-design-text-token="headline-lg">Flujo diario del obrador</h2>
+              <p class="font-body text-body-sm text-surface-variant text-pretty" data-design-text-token="body-sm">Ejecuta el siguiente movimiento operativo sin salir del tablero principal.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md flex-1 lg:max-w-2xl">
+              <button type="button" class="flex flex-col items-start justify-between gap-gutter-md p-gutter-lg rounded bg-primary border border-outline text-on-primary hover:bg-secondary transition-colors duration-state-change text-left">
+                <span class="material-symbols-outlined text-headline-md text-accent-bright" aria-hidden="true">local_shipping</span>
+                <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Registrar compra</span>
+              </button>
+              <button type="button" class="flex flex-col items-start justify-between gap-gutter-md p-gutter-lg rounded bg-primary border border-outline text-on-primary hover:bg-secondary transition-colors duration-state-change text-left">
+                <span class="material-symbols-outlined text-headline-md text-accent-bright" aria-hidden="true">factory</span>
+                <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Crear lote</span>
+              </button>
+              <button type="button" class="flex flex-col items-start justify-between gap-gutter-md p-gutter-lg rounded bg-primary border border-outline text-on-primary hover:bg-secondary transition-colors duration-state-change text-left">
+                <span class="material-symbols-outlined text-headline-md text-accent-bright" aria-hidden="true">assignment</span>
+                <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Registrar consumo</span>
+              </button>
+              <button type="button" class="flex flex-col items-start justify-between gap-gutter-md p-gutter-lg rounded bg-accent-bright border border-accent-bright text-on-accent-bright hover:bg-secondary-container transition-colors duration-state-change text-left">
+                <span class="material-symbols-outlined text-headline-md text-on-accent-bright" aria-hidden="true">receipt_long</span>
+                <span class="font-label text-label-md text-on-accent-bright" data-design-text-token="label-md">Registrar venta</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Architectural Hairline 3x2 KPI Grid -->
+          <section aria-label="Indicadores del día" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-outline-variant rounded bg-surface-container-lowest overflow-hidden">
+            <!-- 1: Ventas de hoy -->
+            <article class="p-gutter-xl border-b border-outline-variant md:border-r bg-secondary-container flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md uppercase text-on-secondary-container" data-design-text-token="label-md">Ventas de hoy</h3>
+                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">point_of_sale</span>
+              </header>
+              <p class="font-headline text-display-md text-primary tabular-nums" data-design-text-token="display-md">CUP 14,850.00</p>
+              <p class="font-body text-body-sm text-on-secondary-container tabular-nums" data-design-text-token="body-sm">18 operaciones · ticket CUP 825</p>
+            </article>
+
+            <!-- 2: Margen estimado -->
+            <article class="p-gutter-xl border-b border-outline-variant lg:border-r flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Margen estimado</h3>
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">trending_up</span>
+              </header>
+              <p class="font-headline text-display-md text-primary tabular-nums" data-design-text-token="display-md">CUP 6,420.00</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">43.2% neto sobre ventas</p>
+            </article>
+
+            <!-- 3: Producción de hoy -->
+            <article class="p-gutter-xl border-b border-outline-variant md:border-r lg:border-r-0 flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Producción de hoy</h3>
+                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">bakery_dining</span>
+              </header>
+              <p class="font-headline text-display-md text-primary tabular-nums" data-design-text-token="display-md">3 LOTES</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">144 unidades elaboradas</p>
+            </article>
+
+            <!-- 4: Materias primas -->
+            <article class="p-gutter-xl border-b lg:border-b-0 border-outline-variant lg:border-r flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Materias primas</h3>
+                <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">package_2</span>
+              </header>
+              <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">14 INSUMOS</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 requieren reposición</p>
+            </article>
+
+            <!-- 5: Productos terminados -->
+            <article class="p-gutter-xl border-b md:border-b-0 md:border-r border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Productos terminados</h3>
+                <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">inventory</span>
+              </header>
+              <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">8 REFERENCIAS</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">216 unidades en vitrina</p>
+            </article>
+
+            <!-- 6: Gastos por consumo -->
+            <article class="p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Gastos por consumo</h3>
+                <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">receipt</span>
+              </header>
+              <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">CUP 1,180.00</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 registros en obrador</p>
+            </article>
+          </section>
+
+          <!-- Lower 2-Column Ledger Split -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+            <!-- Stock Replenishment Table -->
+            <article class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Almacén de insumos</span>
+                  <h2 class="font-headline text-headline-md uppercase text-primary" data-design-text-token="headline-md">Materias primas por reponer</h2>
+                </div>
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary-container text-on-secondary-container font-label text-label-md hover:bg-surface-variant transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Ver inventario</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+
+              <div class="w-full overflow-x-auto rounded border border-outline-variant bg-surface-container-lowest">
+                <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+                  <table class="w-full border-collapse text-left">
+                    <thead class="bg-surface-container-low border-b border-outline-variant">
+                      <tr>
+                        <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant">
+                          <span data-design-text-token="label-sm">Código</span>
+                        </th>
+                        <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant">
+                          <span data-design-text-token="label-sm">Materia prima</span>
+                        </th>
+                        <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant text-right">
+                          <span data-design-text-token="label-sm">Existencia</span>
+                        </th>
+                        <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant text-right">
+                          <span data-design-text-token="label-sm">Mínimo</span>
+                        </th>
+                        <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant text-right">
+                          <span data-design-text-token="label-sm">Estado</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                      <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                        <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                          <span data-design-text-token="mono-sm">MP-004</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                          <span data-design-text-token="body-md">Cobertura oscura 70%</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                          <span data-design-text-token="body-md">1,250 g</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant text-right tabular-nums">
+                          <span data-design-text-token="body-md">2,000 g</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md text-right">
+                          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                            <span data-design-text-token="label-sm">Bajo mínimo</span>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                        <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                          <span data-design-text-token="mono-sm">MP-011</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                          <span data-design-text-token="body-md">Avellana tostada</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                          <span data-design-text-token="body-md">0 g</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant text-right tabular-nums">
+                          <span data-design-text-token="body-md">500 g</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md text-right">
+                          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                            <span data-design-text-token="label-sm">Agotado</span>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                        <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                          <span data-design-text-token="mono-sm">MP-001</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                          <span data-design-text-token="body-md">Manteca de cacao refinada</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                          <span data-design-text-token="body-md">1,800 g</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant text-right tabular-nums">
+                          <span data-design-text-token="body-md">1,500 g</span>
+                        </td>
+                        <td class="px-gutter-lg py-gutter-md text-right">
+                          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                            <span data-design-text-token="label-sm">Normal</span>
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- Inventory Value Ledger -->
+            <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Valor de inventario</span>
+                <h2 class="font-headline text-headline-md uppercase text-primary" data-design-text-token="headline-md">Capital en existencias</h2>
+              </div>
+
+              <div class="flex flex-col divide-y divide-outline-variant border-y border-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-md py-gutter-md">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Insumos</span>
+                  <strong class="font-label text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">CUP 42,600.00</strong>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md py-gutter-md">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Terminados</span>
+                  <strong class="font-label text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">CUP 28,940.00</strong>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md py-gutter-md">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Total</span>
+                  <strong class="font-headline text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">CUP 71,540.00</strong>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Valor estimado con el costo promedio registrado en cada compra y lote.</p>
+            </article>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "ChocoTienda",
+  "description": "Gestión local de obrador y tienda de chocolatería artesanal: materias primas, compras, recetas, lotes de producción, inventario, consumos, ventas, caja, respaldos y auditoría.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
